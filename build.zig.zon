@@ -32,18 +32,14 @@
     // Once all dependencies are fetched, `zig build` no longer requires
     // internet connectivity.
     .dependencies = .{
-        .@"limine-protocol" = .{
-            .url = "git+https://codeberg.org/Limine/limine-protocol.git",
-            .hash = "N-V-__8AAKguAQBaOlq-AgQTLCFn94LG1Vh-r6htSfjdpxg7",
-        },
-        .limine = .{
-            .url = "git+https://codeberg.org/Limine/Limine.git#v10.x-binary",
-            .hash = "N-V-__8AAHlNTABeSi21JcVmOkSeTseuskG9YQ9kUsUGD9FI",
-        },
+        // Vendored via git subtree under deps/
+        .@"limine-protocol" = .{ .path = "deps/limine-protocol" },
+        .limine = .{ .path = "deps/limine" },
     },
     .paths = .{
         "build.zig",
         "build.zig.zon",
+        "deps",
         "src",
         // For example...
         //"LICENSE",
