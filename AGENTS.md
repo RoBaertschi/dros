@@ -17,12 +17,16 @@ The goal is "it boots" (no terminal output, no framebuffer drawing).
 
 ## Dependencies
 
-Fetched via `zig fetch` (see `build.zig.zon`):
+Vendored under `deps/` via `git subtree` (see `build.zig.zon`):
 
 - Limine binaries + `limine.c`:
-  - `git+https://codeberg.org/Limine/Limine.git#v10.x-binary`
+  - `deps/limine` (tracks `https://codeberg.org/Limine/Limine.git` ref `v10.x-binary`)
 - Limine protocol header:
-  - `git+https://codeberg.org/Limine/limine-protocol.git`
+  - `deps/limine-protocol` (tracks `https://codeberg.org/Limine/limine-protocol.git` ref `trunk`)
+
+To update the vendored deps:
+
+- `./scripts/sync-subtrees.sh`
 
 Note: Limine moved to Codeberg; cloning is reliable. Fetching "raw" files over HTTP may return anti-scraper HTML.
 
@@ -49,3 +53,4 @@ Note: Limine moved to Codeberg; cloning is reliable. Fetching "raw" files over H
 - Run in QEMU: `zig build run`
 - Force smaller kernel: `zig build -Dkernel-optimize=ReleaseSmall iso`
 - Inspect kernel program headers: `readelf -l zig-out/bin/kernel`
+- Update vendored subtrees: `./scripts/sync-subtrees.sh`
