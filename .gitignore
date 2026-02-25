@@ -1,0 +1,16 @@
+# Zig build artifacts
+zig-out/
+.zig-cache/
+zig-cache/
+zig-pkg/
+
+# QEMU / ISO outputs
+*.iso
+
+# Misc build byproducts
+*.o
+
+# Local scratch clones (kept out of repo)
+limine-c-template/
+limine/
+deps-limine-protocol/
